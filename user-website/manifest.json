@@ -1,0 +1,16 @@
+{
+  "name": "Varsha Agro Poultry Dashboard",
+  "short_name": "VarshaAgro",
+  "description": "Poultry farm management system for egg production, stock, logistics, and analytics",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#4ade80",
+  "theme_color": "#15803d",
+  "icons": [
+    {
+      "src": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgdmlld0JveD0iMCAwIDE5MiAxOTIiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxjaXJjbGUgY3g9Ijk2IiBjeT0iOTYiIHI9Ijk2IiBmaWxsPSIjNGRhZTgwIi8+CjxwYXRoIGQ9Ik0xMjMgODhjLTIuNSAwLTQtMi4yLTQtNC44IDAtMi42IDEuNS00LjggNC00LjhzNC0yLjIgNC00LjhjMC0yLjYtMS41LTQuOC00LTQuOEMxMjEgODMgMTEyLjUgODMgMTA5IDgzWiIgZmlsbD0iI2ZmZiIvPgo8cGF0aCBkPSJNMTEwIDExNmMtMi41IDAtNC0yLjItNC00LjhlMCAwLTIuNiAxLjUtNC44IDQtNC44czEuNS00LjYgNC00LjZ2LTguMWgzMHY4LjFjMi41MCAxLjUgNC42IDQuOCA0LjYgNy40Yy0uMSAyLjYtMS41IDQuOC00IDQuOHMtNC0yLjItNC00LjhjMC0yLjYgMS41LTQuOCA0LTQuOFYxMTZaIiBmaWxsPSIjZmZmIi8+Cjwvc3ZnPgo=",
+      "sizes": "192x192",
+      "type": "image/svg+xml"
+    }
+  ]
+}

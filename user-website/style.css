@@ -1,0 +1,306 @@
+/* Varsha Agro Poultry Dashboard - Farm Theme */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #fef3c7 0%, #fde68a 30%, #fca5a5 60%, #fed7aa 100%);
+  color: #1f2937;
+  min-height: 100vh;
+  position: relative;
+}
+
+body::before {
+  content: '🥚 🐔 🥚 🥚 🐔 🥚';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.1;
+  font-size: 4rem;
+  pointer-events: none;
+  z-index: -1;
+  animation: drift 20s linear infinite;
+}
+
+header {
+  background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 50%, #d97706 100%);
+  backdrop-filter: blur(20px);
+  padding: 1rem 2rem;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  position: relative;
+  overflow: hidden;
+}
+
+header::before {
+  content: '🥚 🐔 🥚';
+  position: absolute;
+  top: 50%;
+  right: 2rem;
+  transform: translateY(-50%);
+  font-size: 2rem;
+  animation: float 3s ease-in-out infinite;
+}
+
+.header-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 2rem;
+  font-weight: bold;
+  color: white;
+}
+
+.date {
+  color: white;
+  font-size: 1.2rem;
+}
+
+/* Dashboard Grid */
+#dashboard {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+  max-width: 1200px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+.shed-card {
+  background: white;
+  border-radius: 20px;
+  padding: 2rem;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+  transition: all 0.3s ease;
+  border-top: 5px solid #10b981;
+}
+
+.shed-card.totals {
+  border-top-color: #ef4444;
+  background: linear-gradient(135deg, #fecaca 0%, #fca5a5 100%);
+  position: relative;
+}
+
+.shed-card.totals::after {
+  content: '🥚📊';
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  font-size: 2rem;
+}
+
+.shed-card.totals h3 {
+  color: #dc2626;
+}
+
+.shed-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+}
+
+.shed-card h3 {
+  color: #047857;
+  margin-bottom: 1.5rem;
+  font-size: 1.8rem;
+}
+
+.metric {
+  font-size: 1.3rem;
+  margin-bottom: 1rem;
+  font-weight: 600;
+}
+
+.revenue {
+  color: #059669 !important;
+  font-size: 1.5rem !important;
+}
+
+/* Charts */
+#charts {
+  max-width: 1200px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+  background: white;
+  border-radius: 20px;
+  padding: 2rem;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+}
+
+/* Tabs */
+#entries {
+  max-width: 800px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+.tab-buttons {
+  display: flex;
+  background: white;
+  border-radius: 15px 15px 0 0;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+}
+
+.tab-btn {
+  flex: 1;
+  padding: 1rem 2rem;
+  border: none;
+  background: none;
+  font-size: 1.1rem;
+  cursor: pointer;
+  border-radius: 15px 15px 0 0;
+  transition: all 0.3s;
+}
+
+.tab-btn.active {
+  background: #10b981;
+  color: white;
+}
+
+.tab-content {
+  display: none;
+  background: white;
+  padding: 2rem;
+  border-radius: 0 15px 15px 15px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+}
+
+.tab-content.active { display: block; }
+
+form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: end;
+}
+
+select, input, button {
+  padding: 0.8rem 1.2rem;
+  border: 2px solid #d1d5db;
+  border-radius: 10px;
+  font-size: 1rem;
+}
+
+button {
+  background: #10b981;
+  color: white;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s;
+}
+
+button:hover {
+  background: #059669;
+  transform: scale(1.05);
+}
+
+/* Stock Table */
+#stock {
+  max-width: 1200px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+#stockTable {
+  width: 100%;
+  background: white;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+  margin-bottom: 2rem;
+}
+
+#stockTable th, #stockTable td {
+  padding: 1.2rem;
+  text-align: left;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+#stockTable th {
+  background: #f9fafb;
+  font-weight: 600;
+  color: #374151;
+}
+
+#deliveryForm {
+  background: white;
+  padding: 2rem;
+  border-radius: 15px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  align-items: end;
+}
+
+/* Alerts */
+#alerts {
+  max-width: 800px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+#alerts h3 {
+  color: #047857;
+  margin-bottom: 1rem;
+}
+
+#alertList {
+  list-style: none;
+}
+
+#alertList li {
+  background: #fef3c7;
+  margin-bottom: 1rem;
+  padding: 1rem;
+  border-radius: 10px;
+  border-left: 5px solid #f59e0b;
+}
+
+.success {
+  background: #d1fae5 !important;
+  border-left-color: #10b981 !important;
+}
+
+/* Animations for poultry theme */
+@keyframes float {
+  0%, 100% { transform: translateY(-50%) translateX(0); }
+  50% { transform: translateY(-50%) translateX(10px); }
+}
+
+@keyframes drift {
+  0% { transform: translateX(100vw) rotate(0deg); }
+  100% { transform: translateX(-100vw) rotate(360deg); }
+}
+
+.shed-card {
+  position: relative;
+}
+
+.shed-card::before {
+  content: attr(data-emoji, '🐔');
+  font-size: 3rem;
+  position: absolute;
+  top: 0.5rem;
+  right: 1rem;
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+.shed-card[data-shed="1"]::before { content: '🐔'; }
+.shed-card[data-shed="2"]::before { content: '🐥'; }
+.shed-card[data-shed="3"]::before { content: '🥚'; }
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .header-content { flex-direction: column; gap: 1rem; }
+  #dashboard { grid-template-columns: 1fr; }
+  form { flex-direction: column; align-items: stretch; }
+  .tab-buttons { flex-direction: column; }
+  .shed-card { padding: 1.5rem; }
+}

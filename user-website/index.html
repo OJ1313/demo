@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Varsha Agro Poultry Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHZpZXdCb3g9IjAgMCAzMiAzMiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGNpcmNsZSBjeD0iMTYiIGN5PSIxNiIgcj0iMTYiIGZpbGw9IiM0YWRlODAiLz4KPHBhdGggZD0iTTE5LjMgMTUuM2MtLjQxIDAtLjY3LS4zNy0uNjctLjgyIDAtLjQzLjI1LS44Mi42Ny0uODJzLjY3LjM5LjY3LjgyIDAgLjgyIDAgLjgyeiIgZmlsbD0iI2ZmZiIvPgo8cGF0aCBkPSJNMTEuNSOCAxMS4yYy0uNDEgMC0uNjctLjM3LS42Ny0uODIgMC0uNDMuMjUtLjgyLjY3LS44MnYuNjN6IiBmaWxsPSIjZmZmIi8+CjxwYXRoIGQ9Ik0xOC4zIDE5LjZjLS40MSAwLS42Ny0uMzctLjY3LS44MiAwLS40My4yNS0uODIuNjctLjgyVjE5LjZ6IiBmaWxsPSIjZmZmIi8+Cjwvc3ZnPgo=" sizes="32x32" type="image/svg+xml">
+</head>
+<body>
+    <header>
+        <div class="header-content">
+<div class="logo">🥚 Varsha Agro Egg Poultry 🐔</div>
+            <div class="date" id="currentDate"></div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Dashboard Sheds + Totals -->
+        <section id="dashboard" class="grid">
+            <div class="shed-card totals">
+                <h3>🏆 TOTAL ALL SHEDS</h3>
+                <div class="metric">Eggs Today: <span id="totalEggs">0</span></div>
+                <div class="metric">Total Stock: <span id="totalStock">0</span></div>
+                <div class="metric">Total Feed: <span id="totalFeed">0kg</span></div>
+                <div class="metric">Total Revenue: ₹<span id="totalRev">0</span></div>
+                <div class="metric">Manure Bags: <span id="totalBags">0</span></div>
+            </div>
+            <div class="shed-card" data-shed="1">
+                <h3>Shed A</h3>
+                <div class="metric">Eggs: <span id="eggs1">0</span></div>
+                <div class="metric">Mort: <span id="mort1">0%</span></div>
+                <div class="metric">Feed: <span id="feed1">0kg</span></div>
+                <div class="metric">Stock: <span id="stock1">0</span></div>
+                <div class="metric revenue">₹<span id="rev1">0</span></div>
+            </div>
+            <div class="shed-card" data-shed="2">
+                <h3>Shed B</h3>
+                <div class="metric">Eggs: <span id="eggs2">0</span></div>
+                <div class="metric">Mort: <span id="mort2">0%</span></div>
+                <div class="metric">Feed: <span id="feed2">0kg</span></div>
+                <div class="metric">Stock: <span id="stock2">0</span></div>
+                <div class="metric revenue">₹<span id="rev2">0</span></div>
+            </div>
+            <div class="shed-card" data-shed="3">
+                <h3>Shed C</h3>
+                <div class="metric">Eggs: <span id="eggs3">0</span></div>
+                <div class="metric">Mort: <span id="mort3">0%</span></div>
+                <div class="metric">Feed: <span id="feed3">0kg</span></div>
+                <div class="metric">Stock: <span id="stock3">0</span></div>
+                <div class="metric revenue">₹<span id="rev3">0</span></div>
+            </div>
+        </section>
+
+        <!-- Charts -->
+        <section id="charts">
+            <canvas id="productionChart"></canvas>
+        </section>
+
+        <!-- Quick Entry Forms -->
+        <section id="entries" class="tabs">
+            <div class="tab-buttons">
+                <button class="tab-btn active" data-tab="eggs">Eggs Entry</button>
+                <button class="tab-btn" data-tab="feed">Feed/Water</button>
+                <button class="tab-btn" data-tab="manure">Manure</button>
+            </div>
+            <div class="tab-content active" id="eggs">
+                <form id="eggsForm">
+                    <select id="shedSelect">
+                        <option value="1">Shed A</option>
+                        <option value="2">Shed B</option>
+                        <option value="3">Shed C</option>
+                    </select>
+                    <input type="number" id="totalEggs" placeholder="Total Eggs" required>
+                    <input type="number" id="gradeA" placeholder="Grade A">
+                    <input type="number" id="mortality" placeholder="Mortality Count">
+                    <button type="submit">Record</button>
+                </form>
+            </div>
+            <div class="tab-content" id="feed">
+                <form id="feedForm">
+                    <select id="shedSelectFeed"></select>
+                    <input type="number" id="feedKg" placeholder="Feed Kg" step="0.1">
+                    <input type="number" id="waterL" placeholder="Water Liters">
+                    <button type="submit">Record</button>
+                </form>
+            </div>
+            <div class="tab-content" id="manure">
+                <form id="manureForm">
+                    <select id="shedSelectManure"></select>
+                    <input type="number" id="manureKg" placeholder="Dung Kg">
+                    <input type="number" id="bags" placeholder="Packaged Bags">
+                    <button type="submit">Record</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Stock & Logistics -->
+        <section id="stock">
+            <h3>Egg Stock & Deliveries</h3>
+            <table id="stockTable">
+                <thead>
+                    <tr><th>Date</th><th>Shed</th><th>Qty</th><th>Status</th><th>Action</th></tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+            <form id="deliveryForm">
+                <label>Stock: <select id="stockSelect"></select></label>
+                <label>Customer: <select id="custType">
+                    <option value="shop">City Shop</option>
+                    <option value="village">Village Pickup</option>
+                    <option value="farm">Direct Farm Pickup</option>
+                </select></label>
+                <label>Qty: <input type="number" id="delivQty" placeholder="Eggs to dispatch" min="1" required></label>
+                <button type="submit">🚚 Dispatch Eggs</button>
+            </form>
+        </section>
+
+        <!-- Alerts -->
+        <section id="alerts">
+            <h3>Alerts</h3>
+            <ul id="alertList"></ul>
+        </section>
+    </main>
+
+    <script src="initial-data.js"></script>
+    <script src="script.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('/sw.js');
+        }
+    </script>
+</body>
+</html>

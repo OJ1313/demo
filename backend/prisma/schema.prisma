@@ -1,0 +1,79 @@
+// Varsha Agro Poultry Schema
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Shed {
+  id        Int      @id @default(autoincrement())
+  name      String
+  capacity  Int
+  batches   Batch[]
+  dailyEggs DailyEgg[]
+  dailyFeed DailyFeed[]
+  eggStock  EggStock[]
+  manure    Manure[]
+}
+
+model Batch {
+  id        Int      @id @default(autoincrement())
+  shedId    Int
+  name      String
+  birdCount Int
+  startDate DateTime
+  status    String   // growing/laying/end
+  shed      Shed     @relation(fields: [shedId], references: [id])
+}
+
+model DailyEgg {
+  id     Int      @id @default(autoincrement())
+  shedId Int
+  date   DateTime
+  total  Int
+  gradeA Int
+  mort   Int
+  shed   Shed     @relation(fields: [shedId], references: [id])
+}
+
+model DailyFeed {
+  id     Int      @id @default(autoincrement())
+  shedId Int
+  date   DateTime
+  kg     Float
+  water  Float
+  shed   Shed     @relation(fields: [shedId], references: [id])
+}
+
+model EggStock {
+  id        Int       @id @default(autoincrement())
+  shedId    Int
+  date      DateTime
+  qty       Int
+  status    String    // available/dispatched
+  expiry    DateTime
+  deliveries Delivery[]
+  shed      Shed      @relation(fields: [shedId], references: [id])
+  @@index([shedId])
+}
+
+model Delivery {
+  id           Int      @id @default(autoincrement())
+  stockId      Int
+  customerType String   // shop/village/farm
+  qty          Int
+  date         DateTime
+  stock        EggStock @relation(fields: [stockId], references: [id])
+}
+
+model Manure {
+  id     Int      @id @default(autoincrement())
+  shedId Int
+  date   DateTime
+  kg     Float
+  bags   Int?
+  shed   Shed     @relation(fields: [shedId], references: [id])
+}
